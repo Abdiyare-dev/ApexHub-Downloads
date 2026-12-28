@@ -1,0 +1,27 @@
+name: Publish ApexHub landing page
+on:
+  push:
+    branches: [gh-pages]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: apexhub-pages
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Stage public landing files
+        run: |
+          mkdir site
+          cp index.html landing.css landing.js apex-range.webp favicon.png inter.woff2 Inter-LICENSE.txt site/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
